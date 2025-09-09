@@ -1,0 +1,18 @@
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[node distance=1.5cm, auto]
+    % Nodes
+    \node[draw, thick, rounded corners, fill=blue!10] (igw) {Inference Gateway};
+    \node[draw, thick, rounded corners, right=3cm of igw, fill=gray!10] (prefill) {Prefill Nodes};
+    \node[draw, thick, rounded corners, below=1.5cm of prefill, fill=gray!10] (decode) {Decode Nodes};
+    \node[draw, thick, rounded corners, right=3cm of prefill, fill=orange!10] (dp) {DP Telemetry};
+
+    % Arrows
+    \draw[->, thick] (igw) -- (prefill);
+    \draw[->, thick] (igw) -- (decode);
+    \draw[->, dashed] (prefill) -- (dp);
+    \draw[->, dashed] (decode) -- (dp);
+  \end{tikzpicture}
+  \caption{Privacy-aware distributed inference architecture.}
+  \label{fig:arch}
+\end{figure}
